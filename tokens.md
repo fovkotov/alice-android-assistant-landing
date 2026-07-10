@@ -87,6 +87,15 @@
 - Copy width: `697px`
 - Copy internal gap: `32px`
 
+## Сетка (Layout Grid в Figma)
+
+- Count: `24`
+- Type: `Stretch`
+- Width: `Auto`
+- Margin: `16`
+- Gutter: `12`
+- Overlay color: `#FF0000` @ `10%` (только визуальный grid-overlay в макете)
+
 ## 5) Анимации и интеракции
 
 ## Базовые кривые
