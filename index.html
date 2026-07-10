@@ -1118,7 +1118,8 @@
         const x = alignToLabel
           ? targetRect.right - tocRect.left + 4
           : targetRect.left - tocRect.left + targetRect.width / 2 - dot.offsetWidth / 2;
-        const y = targetRect.top - tocRect.top + targetRect.height / 2 - dot.offsetHeight / 2 + 6;
+        const yOffset = alignToLabel ? 2 : 6;
+        const y = targetRect.top - tocRect.top + targetRect.height / 2 - dot.offsetHeight / 2 + yOffset;
 
         if (Math.abs(x - motion.tx) < 0.1 && Math.abs(y - motion.ty) < 0.1) {
           return;
