@@ -185,8 +185,8 @@
       position: absolute;
       top: 21px;
       left: 296px;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       pointer-events: none;
       opacity: 0;
     }
@@ -195,11 +195,11 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
       background: var(--accent);
-      border: 1px solid var(--stroke-accent);
+      border: 0.8px solid var(--stroke-accent);
       pointer-events: none;
       will-change: transform;
       transform: translate(296px, 23px);
@@ -277,13 +277,7 @@
     }
 
     .toc-dot-anchor {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      margin-left: 4px;
-      opacity: 0;
-      user-select: none;
-      pointer-events: none;
+      display: none;
     }
 
     .toc-footer {
@@ -780,7 +774,7 @@
           <span class="toc-label">Запись в салон<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
         </a>
         <a class="toc-item" href="#lavka" data-target="lavka">
-          <span class="toc-label">Заказ продуктов в Лавке<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+          <span class="toc-label">Заказ&nbsp;продуктов&nbsp;в&nbsp;Лавке<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
         </a>
         <a class="toc-item" href="#taxi" data-target="taxi">
           <span class="toc-label">Заказ такси<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
@@ -1083,15 +1077,48 @@
         motion.raf = 0;
       };
 
-      const moveDotTo = (anchor) => {
-        if (!toc || !dot || !anchor) {
+      const getLabelTailRect = (label) => {
+        if (!label) {
+          return null;
+        }
+
+        const textNode = Array.from(label.childNodes).find((node) => node.nodeType === Node.TEXT_NODE);
+        if (!textNode || !textNode.textContent) {
+          return label.getBoundingClientRect();
+        }
+
+        const value = textNode.textContent;
+        let end = value.length;
+        while (end > 0 && /\s/.test(value[end - 1])) {
+          end -= 1;
+        }
+
+        if (end <= 0) {
+          return label.getBoundingClientRect();
+        }
+
+        const range = document.createRange();
+        range.setStart(textNode, end - 1);
+        range.setEnd(textNode, end);
+        const rects = range.getClientRects();
+        return rects.length ? rects[rects.length - 1] : label.getBoundingClientRect();
+      };
+
+      const moveDotTo = (target, alignToLabel = false) => {
+        if (!toc || !dot || !target) {
           return;
         }
 
         const tocRect = toc.getBoundingClientRect();
-        const anchorRect = anchor.getBoundingClientRect();
-        const x = anchorRect.left - tocRect.left + anchorRect.width / 2 - dot.offsetWidth / 2;
-        const y = anchorRect.top - tocRect.top + anchorRect.height / 2 - dot.offsetHeight / 2 + 6;
+        const targetRect = alignToLabel ? getLabelTailRect(target) : target.getBoundingClientRect();
+        if (!targetRect) {
+          return;
+        }
+
+        const x = alignToLabel
+          ? targetRect.right - tocRect.left + 4
+          : targetRect.left - tocRect.left + targetRect.width / 2 - dot.offsetWidth / 2;
+        const y = targetRect.top - tocRect.top + targetRect.height / 2 - dot.offsetHeight / 2 + 6;
 
         if (Math.abs(x - motion.tx) < 0.1 && Math.abs(y - motion.ty) < 0.1) {
           return;
@@ -1133,13 +1160,13 @@
         });
 
         if (!targetId) {
-          moveDotTo(homeAnchor);
+          moveDotTo(homeAnchor, false);
           return;
         }
 
         const item = byTarget.get(targetId);
-        const anchor = item ? item.querySelector(".toc-dot-anchor") : null;
-        moveDotTo(anchor || homeAnchor);
+        const label = item ? item.querySelector(".toc-label") : null;
+        moveDotTo(label || homeAnchor, Boolean(label));
       };
 
       let lastActive = null;
@@ -1171,8 +1198,8 @@
           setActiveItem(current);
         } else {
           const item = byTarget.get(current);
-          const anchor = item ? item.querySelector(".toc-dot-anchor") : null;
-          moveDotTo(anchor || homeAnchor);
+          const label = item ? item.querySelector(".toc-label") : null;
+          moveDotTo(label || homeAnchor, Boolean(label));
         }
       };
 
