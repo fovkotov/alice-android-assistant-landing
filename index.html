@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Алиса AI для Android</title>
+  <meta name="description" content="Дайджест обновлений Алисы AI для Android: ассистент по умолчанию, бронирование, запись, Лавка, такси и персонажи.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0">
+  <style>
+    @font-face {
+      font-family: "YS Compact Upright";
+      src: url("YS-Compact-Upright-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "YS Compressed";
+      src: url("YSCompressed-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --text: rgba(48, 43, 49, 0.9);
+      --text-secondary: rgba(48, 43, 49, 0.72);
+      --text-tertiary: rgba(48, 43, 49, 0.48);
+      --accent: #7a55ff;
+      --accent-hover: #6d4eeb;
+      --accent-active: #5e41d1;
+      --surface: #ffffff;
+      --stroke-soft: rgba(122, 85, 255, 0.24);
+      --stroke-accent: rgba(255, 255, 255, 0.24);
+      --radius-xl: 32px;
+      --radius-l: 28px;
+      --ease-strong: cubic-bezier(0.16, 1, 0.3, 1);
+      --btn-ease: cubic-bezier(0.5, 0, 0.25, 1);
+      --layout-left: 16px;
+      --layout-top: 32px;
+      --layout-bottom: 16px;
+      --sidebar-frame-width: 241px;
+      --sidebar-list-width: 209px;
+      --layout-content-y: 24px;
+      --layout-content-width: 1053px;
+      --layout-content-gap: 120px;
+      --layout-col-left: 520px;
+      --layout-col-right: 461px;
+      --layout-col-gap: 72px;
+      --layout-section-top-padding: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "YS Compact Upright", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body[data-auth="locked"] {
+      overflow: hidden;
+    }
+
+    body[data-auth="locked"] .page,
+    body[data-auth="locked"] .close-btn {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    body[data-auth="unlocked"] .auth-overlay {
+      display: none;
+    }
+
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      padding: 24px;
+    }
+
+    .auth-card {
+      width: min(360px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-title {
+      margin: 0;
+      color: #302b31;
+      font-family: "YS Compressed", "YS Compact Upright", sans-serif;
+      font-size: 44px;
+      line-height: 42px;
+      letter-spacing: 0;
+      font-feature-settings: "ss01" 1;
+    }
+
+    .auth-caption {
+      margin: 0;
+      color: rgba(48, 43, 49, 0.72);
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 450;
+    }
+
+    .auth-input {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 20px;
+      border: 1px solid rgba(48, 43, 49, 0.2);
+      padding: 14px 16px;
+      font: inherit;
+      color: #302b31;
+      outline: none;
+    }
+
+    .auth-input:focus-visible {
+      border-color: rgba(122, 85, 255, 0.7);
+      box-shadow: 0 0 0 3px rgba(122, 85, 255, 0.14);
+    }
+
+    .auth-submit {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 24px;
+      border: 1px solid var(--stroke-accent);
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 450;
+      cursor: pointer;
+    }
+
+    .auth-error {
+      margin: 0;
+      min-height: 20px;
+      color: #cf3b3b;
+      font-size: 15px;
+      line-height: 20px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+    }
+
+    .toc {
+      position: fixed;
+      left: var(--layout-left);
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: var(--sidebar-list-width);
+      height: 382px;
+      overflow: visible;
+      z-index: 10;
+    }
+
+    .toc-home-anchor {
+      position: absolute;
+      top: 21px;
+      left: 296px;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .toc-dot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 1px solid var(--stroke-accent);
+      pointer-events: none;
+      will-change: transform;
+      transform: translate(296px, 23px);
+      z-index: 4;
+    }
+
+    .toc-brand {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      height: 56px;
+      padding: 0;
+      width: 186px;
+      margin-top: 22px;
+    }
+
+    .toc-brand::after {
+      content: none;
+    }
+
+    .toc-brand-logo {
+      display: block;
+      width: 186px;
+      height: 56px;
+      object-fit: fill;
+      flex-shrink: 0;
+    }
+
+    .toc-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: var(--sidebar-list-width);
+    }
+
+    .toc-item {
+      display: block;
+      width: 225px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 450;
+      padding: 8px 12px;
+      border-radius: 0;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 160ms linear;
+    }
+
+    .toc-item:hover {
+      color: var(--text-tertiary);
+      background: transparent;
+    }
+
+    .toc-item.is-active {
+      color: var(--text);
+      background: transparent;
+    }
+
+    .toc-item:active {
+      color: rgba(48, 43, 49, 0.64);
+      background: transparent;
+    }
+
+    .toc-item:focus-visible {
+      outline: none;
+      background: transparent;
+    }
+
+    .toc-label {
+      display: inline;
+      position: relative;
+    }
+
+    .toc-dot-anchor {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-left: 4px;
+      opacity: 0;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .toc-footer {
+      position: fixed;
+      left: var(--layout-left);
+      bottom: var(--layout-bottom);
+      width: var(--sidebar-list-width);
+      z-index: 10;
+    }
+
+    .toc-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--sidebar-list-width);
+      min-height: 52px;
+      border-radius: 24px;
+      border: 1px solid var(--stroke-accent);
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 17px;
+      line-height: 22px;
+      padding: 14px 18px 16px;
+      font-weight: 450;
+      transform: scale(1);
+      transform-origin: center center;
+      will-change: transform;
+      transition-property: transform;
+      transition-duration: 0.3s;
+      transition-timing-function: var(--btn-ease);
+    }
+
+    .toc-cta:hover {
+      transform: scale(0.98);
+    }
+
+    .toc-cta:active {
+      transform: scale(0.92);
+      transition-duration: 0.1s;
+      transition-timing-function: var(--btn-ease);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--layout-content-gap);
+      width: var(--layout-content-width);
+      max-width: var(--layout-content-width);
+      margin: 0 0 80px;
+    }
+
+    .content-shell {
+      width: calc(100% - var(--sidebar-frame-width));
+      margin-left: var(--sidebar-frame-width);
+      display: flex;
+      justify-content: center;
+      padding-top: var(--layout-content-y);
+      padding-inline: 0;
+    }
+
+    .close-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid rgba(48, 43, 49, 0.12);
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+      color: rgba(48, 43, 49, 0.85);
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .close-btn svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+      align-items: center;
+      padding-top: 8px;
+    }
+
+    .hero-date {
+      margin: 0;
+      color: var(--text-tertiary);
+      font-size: 15px;
+      line-height: 1.33;
+    }
+
+    .hero-copy {
+      width: 697px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "YS Compressed", "YS Compact Upright", sans-serif;
+      font-size: 56px;
+      line-height: 50px;
+      letter-spacing: 0;
+      font-feature-settings: "ss01" 1;
+      color: #302b31;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 19px;
+      line-height: 30px;
+      color: var(--text);
+    }
+
+    .hero .btn {
+      align-self: center;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: var(--layout-col-left) var(--layout-col-right);
+      gap: var(--layout-col-gap);
+      align-items: start;
+      justify-content: center;
+    }
+
+    .shot {
+      width: 520px;
+    }
+
+    .shot img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .block-copy {
+      padding-top: var(--layout-section-top-padding);
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      width: 461px;
+    }
+
+    .block-copy > div {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .block-copy h2 {
+      margin: 0;
+      font-family: "YS Compressed", "YS Compact Upright", sans-serif;
+      font-size: 38px;
+      line-height: 40px;
+      letter-spacing: 0;
+      font-feature-settings: "ss01" 1;
+      color: #4b4750;
+    }
+
+    .block-copy p {
+      margin: 0;
+      font-size: clamp(17px, 1.9vw, 19px);
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .block-copy .note {
+      color: rgba(48, 43, 49, 0.38);
+      font-size: clamp(15px, 1.6vw, 17px);
+      line-height: 1.4;
+    }
+
+    .btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: var(--radius-l);
+      border: 1px solid var(--stroke-accent);
+      background: var(--accent);
+      color: #fff;
+      min-height: 62px;
+      padding: 18px 22px 20px;
+      font-size: 21px;
+      line-height: 24px;
+      font-weight: 450;
+      transform: scale(1);
+      transform-origin: center center;
+      will-change: transform;
+      transition-property: transform;
+      transition-duration: 0.3s;
+      transition-timing-function: var(--btn-ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: scale(0.98);
+    }
+
+    .btn:active {
+      transform: scale(0.92);
+      transition-duration: 0.1s;
+      transition-timing-function: var(--btn-ease);
+    }
+
+    .smarter {
+      display: grid;
+      grid-template-columns: var(--layout-col-right) var(--layout-col-left);
+      gap: var(--layout-col-gap);
+      align-items: start;
+      justify-content: center;
+    }
+
+    .smarter-left {
+      padding-top: var(--layout-section-top-padding);
+    }
+
+    .smarter-title {
+      margin: 0 0 40px;
+      padding: 0 28px;
+      font-family: "YS Compressed", "YS Compact Upright", sans-serif;
+      font-size: clamp(34px, 3.4vw, 38px);
+      line-height: 1.05;
+      color: #4b4750;
+    }
+
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .accordion-item {
+      border: 0;
+      border-radius: 32px;
+      background: rgba(48, 43, 49, 0.04);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      padding: 24px 28px;
+      font-size: clamp(19px, 1.9vw, 21px);
+      line-height: 1.26;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .accordion-icon {
+      color: #2d8cff;
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 260ms var(--ease-strong);
+    }
+
+    .accordion-item[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-content {
+      padding: 0 28px 24px;
+      color: rgba(48, 43, 49, 0.64);
+      font-size: clamp(17px, 1.7vw, 19px);
+      line-height: 1.42;
+    }
+
+    .smarter-right {
+      width: 520px;
+    }
+
+    .talk {
+      margin-top: 0;
+    }
+
+    .persona {
+      position: relative;
+      min-height: 680px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .persona-copy {
+      width: min(500px, 90%);
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .persona h2 {
+      margin: 0;
+      font-family: "YS Compressed", "YS Compact Upright", sans-serif;
+      font-size: clamp(38px, 4vw, 56px);
+      line-height: 1.05;
+      color: #4b4750;
+    }
+
+    .persona p {
+      margin: 0;
+      font-size: clamp(17px, 1.9vw, 19px);
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .bubble {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bubble img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .bubble--a { width: 200px; left: 79px; top: 57px; }
+    .bubble--b { width: 144px; left: 335px; top: 0; }
+    .bubble--c { width: 260px; right: 99px; top: 0; }
+    .bubble--d { width: 262px; left: 83px; bottom: 16px; }
+    .bubble--e { width: 204px; right: 99px; bottom: 86px; }
+    .bubble--f { width: 96px; left: 469px; bottom: 0; }
+    .bubble--g { width: 117px; left: 618px; bottom: 28px; }
+
+    @media (max-width: 1365px) {
+      .page {
+        padding: 16px 16px 56px;
+      }
+
+      .close-btn {
+        position: absolute;
+      }
+
+      .toc {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: min(760px, 100%);
+        height: auto;
+        margin: 0 auto;
+      }
+
+      .toc-dot,
+      .toc-home-anchor {
+        display: none;
+      }
+
+      .toc-brand,
+      .toc-items,
+      .toc-footer {
+        width: min(760px, 100%);
+      }
+
+      .toc-footer {
+        position: static;
+        margin: 16px auto 0;
+      }
+
+      .toc-cta {
+        width: 100%;
+      }
+
+      .content {
+        width: 100%;
+        max-width: 1053px;
+        margin: 0;
+        gap: 88px;
+      }
+
+      .content-shell {
+        width: 100%;
+        margin-left: 0;
+        display: flex;
+        justify-content: center;
+        padding-top: 24px;
+        padding-inline: 16px;
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 5.2vw, 56px);
+        line-height: 0.92;
+      }
+
+      .hero-copy {
+        width: min(697px, 100%);
+      }
+
+      .hero p {
+        font-size: clamp(17px, 1.9vw, 19px);
+        line-height: 1.58;
+      }
+
+      .block-copy h2 {
+        font-size: clamp(34px, 4.2vw, 38px);
+        line-height: 1.04;
+      }
+
+      .split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .shot,
+      .smarter-right {
+        width: 100%;
+      }
+
+      .block-copy,
+      .smarter-left {
+        padding-top: 0;
+        width: 100%;
+      }
+
+      .smarter {
+        grid-template-columns: 1fr;
+      }
+
+      .persona {
+        min-height: 540px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-auth="locked">
+  <div class="auth-overlay" data-auth-overlay aria-hidden="false">
+    <form class="auth-card" data-auth-form autocomplete="off">
+      <h1 class="auth-title">алиса ai</h1>
+      <p class="auth-caption">Введите пароль для доступа</p>
+      <input class="auth-input" type="password" name="password" placeholder="Пароль" data-auth-input>
+      <button class="auth-submit" type="submit">войти</button>
+      <p class="auth-error" data-auth-error></p>
+    </form>
+  </div>
+  <button class="close-btn" type="button" aria-label="Закрыть" title="Закрыть" data-close-page>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  <div class="page">
+    <aside class="toc" aria-label="Оглавление">
+      <span class="toc-home-anchor" data-home-anchor></span>
+      <span class="toc-dot" aria-hidden="true" data-toc-dot></span>
+
+      <a class="toc-brand" href="#hero" aria-label="Алиса AI">
+        <img class="toc-brand-logo" src="logo-container.svg" alt="алиса ai">
+      </a>
+
+      <nav class="toc-items">
+        <a class="toc-item" href="#assistant" data-target="assistant">
+          <span class="toc-label">Ассистент по умолчанию для Android<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+        </a>
+        <a class="toc-item" href="#booking" data-target="booking">
+          <span class="toc-label">Бронирование столика<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+        </a>
+        <a class="toc-item" href="#salon" data-target="salon">
+          <span class="toc-label">Запись в салон<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+        </a>
+        <a class="toc-item" href="#lavka" data-target="lavka">
+          <span class="toc-label">Заказ продуктов в Лавке<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+        </a>
+        <a class="toc-item" href="#taxi" data-target="taxi">
+          <span class="toc-label">Заказ такси<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+        </a>
+        <a class="toc-item" href="#smarter" data-target="smarter">
+          <span class="toc-label">Алиса стала ещё умнее<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+        </a>
+        <a class="toc-item" href="#personas" data-target="personas">
+          <span class="toc-label">Персонажи<span class="toc-dot-anchor" aria-hidden="true">•</span></span>
+        </a>
+      </nav>
+
+      <div class="toc-footer">
+        <a class="toc-cta" href="#assistant">в чат</a>
+      </div>
+    </aside>
+
+    <div class="content-shell">
+    <main class="content">
+      <section id="hero" class="hero">
+        <p class="hero-date">8 июля 2026 г.</p>
+        <div class="hero-copy">
+          <h1>Бронируйте, заказывайте,<br>вызывайте такси</h1>
+          <p>
+            Алиса AI стала встроенным ассистентом для Android-устройств и научилась вести живой диалог.
+            А ещё появилось больше возможностей для решения рутинных задач: быстрое бронирование кафе и ресторанов,
+            запись на бьюти-услуги, вызов такси и заказ продуктов.
+          </p>
+          <a class="btn" href="#assistant">попробовать</a>
+        </div>
+      </section>
+
+      <section id="assistant" class="split">
+        <figure class="shot">
+          <img src="img.png" alt="Вызов Алисы AI с любого экрана">
+        </figure>
+        <div class="block-copy">
+          <div>
+            <h2>Вызывайте Алису AI с любого экрана на Android</h2>
+            <p>
+              Нужно быстро что-то узнать, включить музыку, поставить таймер или перевести меню? Сделайте
+              Алису AI ассистентом по умолчанию на Android и вызывайте её с любого экрана — кнопкой или жестом,
+              без открытия приложения.
+            </p>
+          </div>
+          <a class="btn" href="#assistant">перейти в Алису AI</a>
+        </div>
+      </section>
+
+      <section id="booking" class="split">
+        <figure class="shot shot--border-bottom">
+          <img src="img-1.png" alt="Бронирование столика в чате">
+        </figure>
+        <div class="block-copy">
+          <div>
+            <h2>Забронируйте столик<br>на вечер прямо в чате</h2>
+            <p>
+              Планируете ужин, встречу или свидание? Выберите агента бронирования в меню чата и напишите,
+              куда и когда хотите попасть. Алиса AI проверит доступные варианты и подготовит бронь — вам останется
+              только подтвердить.
+            </p>
+          </div>
+          <a class="btn" href="#booking">забронировать столик</a>
+        </div>
+      </section>
+
+      <section id="salon" class="split">
+        <figure class="shot shot--border-bottom">
+          <img src="img-3.png" alt="Запись в салон одной фразой">
+        </figure>
+        <div class="block-copy">
+          <div>
+            <h2>Запись на маникюр или стрижку одной фразой</h2>
+            <p>
+              Нужно на маникюр, стрижку или в барбершоп после работы? Выберите агента записи в меню чата,
+              напишите услугу и удобное время — Алиса AI подготовит запись. Вам останется только подтвердить.
+            </p>
+          </div>
+          <a class="btn" href="#salon">записаться в салон</a>
+        </div>
+      </section>
+
+      <section id="lavka" class="split">
+        <figure class="shot shot--border-bottom">
+          <img src="img-4.png" alt="Сбор корзины в Лавке">
+        </figure>
+        <div class="block-copy">
+          <div>
+            <h2>Соберите корзину в Лавке одним запросом</h2>
+            <p>
+              Нужно всё для карбонары, окрошки или белкового завтрака? Не собирайте корзину вручную —
+              выберите агента Лавки в меню чата и опишите задачу своими словами. Агент Лавки соберёт корзину,
+              а вам останется проверить и подтвердить заказ.
+            </p>
+          </div>
+          <a class="btn" href="#lavka">собрать корзину</a>
+        </div>
+      </section>
+
+      <section id="taxi" class="split">
+        <figure class="shot shot--border-bottom">
+          <img src="img-5.png" alt="Заказ такси голосом">
+        </figure>
+        <div class="block-copy">
+          <div>
+            <h2>Просто скажите,<br>куда хотите поехать</h2>
+            <p>
+              Едете домой, на работу или в любимый ресторан? Просто скажите, куда вам нужно поехать.
+              Агент Такси подготовит заказ по адресам из избранного — вам останется только проверить и подтвердить.
+              Чтобы начать, выберите агента Такси в меню чата.
+            </p>
+          </div>
+          <a class="btn" href="#taxi">поехали</a>
+        </div>
+      </section>
+
+      <section id="smarter" class="smarter">
+        <div class="smarter-left">
+          <h2 class="smarter-title">Алиса стала ещё умнее</h2>
+          <div class="accordion" data-accordion>
+            <div class="accordion-item" aria-expanded="false">
+              <button class="accordion-trigger" type="button">
+                <span>и лучше поддерживает разговор</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" hidden>
+                Алиса распознаёт ваше настроение и эмоции в диалоге и подхватывает тон общения.
+              </div>
+            </div>
+            <div class="accordion-item" aria-expanded="true">
+              <button class="accordion-trigger" type="button">
+                <span>и лучше запоминает то, что вам важно</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content">
+                Алиса запоминает ваши интересы, привычки и цели, чтобы отвечать точнее.
+              </div>
+            </div>
+            <div class="accordion-item" aria-expanded="false">
+              <button class="accordion-trigger" type="button">
+                <span>предлагает понятные решения</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" hidden>
+                Алиса предлагает решения, которые быстрее приводят к результату — и в быту, и в работе.
+              </div>
+            </div>
+            <div class="accordion-item" aria-expanded="false">
+              <button class="accordion-trigger" type="button">
+                <span>и лучше разбирается в графиках и схемах</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-content" hidden>
+                Алиса понимает даже сложные графики, таблицы, непонятные картинки и фотографии.
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="smarter-right">
+          <img src="Content Frame.png" alt="Пример диалога с расширенной памятью Алисы">
+        </figure>
+      </section>
+
+      <section class="split talk">
+        <figure class="shot shot--border-bottom">
+          <img src="img-2.png" alt="Режим Поговорить в Алисе AI">
+        </figure>
+        <div class="block-copy">
+          <div>
+            <h2>Когда хочется просто поговорить*</h2>
+            <p>
+              Иногда нужен не совет, а просто обсудить день или разложить мысли по полочкам.
+              Откройте режим «Поговорить» в боковом меню чата в приложении Алиса AI —
+              она выслушает, уловит настроение и поддержит тёплый, живой разговор.
+            </p>
+            <p class="note">*Доступно в приложении Алиса AI</p>
+          </div>
+          <a class="btn" href="#smarter">перейти в Алису AI</a>
+        </div>
+      </section>
+
+      <section id="personas" class="persona">
+        <div class="bubble bubble--a"><img src="CharacterCard.png" alt=""></div>
+        <div class="bubble bubble--b"><img src="Frame 2147228167.png" alt=""></div>
+        <div class="bubble bubble--c"><img src="Frame 2147228166.png" alt=""></div>
+        <div class="bubble bubble--d"><img src="Container-2.png" alt=""></div>
+        <div class="bubble bubble--e"><img src="Container-1.png" alt=""></div>
+        <div class="bubble bubble--f"><img src="Container.png" alt=""></div>
+        <div class="bubble bubble--g"><img src="Frame 2147228168.png" alt=""></div>
+        <div class="persona-copy">
+          <div>
+            <h2>Под каждый момент —<br>свой персонаж</h2>
+            <p>Общайтесь и создавайте своих персонажей: друга, наставника или другого идеального собеседника</p>
+          </div>
+          <a class="btn" href="#personas">посмотреть всех</a>
+        </div>
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const PASSWORD = "alice";
+      const STORAGE_KEY = "alice-android-assistant-auth";
+      const body = document.body;
+      const overlay = document.querySelector("[data-auth-overlay]");
+      const form = document.querySelector("[data-auth-form]");
+      const input = document.querySelector("[data-auth-input]");
+      const error = document.querySelector("[data-auth-error]");
+
+      if (!body || !overlay || !form || !input || !error) {
+        if (body) {
+          body.dataset.auth = "unlocked";
+        }
+        return;
+      }
+
+      const unlock = () => {
+        body.dataset.auth = "unlocked";
+        overlay.setAttribute("aria-hidden", "true");
+        error.textContent = "";
+        input.value = "";
+        sessionStorage.setItem(STORAGE_KEY, "ok");
+      };
+
+      if (sessionStorage.getItem(STORAGE_KEY) === "ok") {
+        unlock();
+        return;
+      }
+
+      body.dataset.auth = "locked";
+      overlay.setAttribute("aria-hidden", "false");
+      setTimeout(() => input.focus(), 0);
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (input.value === PASSWORD) {
+          unlock();
+          return;
+        }
+
+        error.textContent = "Неверный пароль";
+        input.select();
+        input.focus();
+      });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const toc = document.querySelector(".toc");
+      const dot = document.querySelector("[data-toc-dot]");
+      const homeAnchor = document.querySelector("[data-home-anchor]");
+      const tocItems = Array.from(document.querySelectorAll(".toc-item"));
+      const sectionOrder = ["assistant", "booking", "salon", "lavka", "taxi", "smarter", "personas"];
+      const sections = sectionOrder.map((id) => document.getElementById(id)).filter(Boolean);
+      const byTarget = new Map(tocItems.map((item) => [item.dataset.target, item]));
+
+      const motion = {
+        x: 296,
+        y: 23,
+        tx: 296,
+        ty: 23,
+        sx: 296,
+        sy: 23,
+        startTime: 0,
+        duration: 360,
+        raf: 0
+      };
+
+      const placeDot = (x, y) => {
+        dot.style.transform = `translate(${x}px, ${y}px)`;
+      };
+
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+      const animateDot = (timestamp) => {
+        if (!motion.startTime) {
+          motion.startTime = timestamp;
+        }
+
+        const progress = Math.min((timestamp - motion.startTime) / motion.duration, 1);
+        const eased = easeOutCubic(progress);
+
+        motion.x = motion.sx + (motion.tx - motion.sx) * eased;
+        motion.y = motion.sy + (motion.ty - motion.sy) * eased;
+        placeDot(motion.x, motion.y);
+
+        if (progress < 1) {
+          motion.raf = requestAnimationFrame(animateDot);
+          return;
+        }
+
+        motion.x = motion.tx;
+        motion.y = motion.ty;
+        placeDot(motion.x, motion.y);
+        motion.startTime = 0;
+        motion.raf = 0;
+      };
+
+      const moveDotTo = (anchor) => {
+        if (!toc || !dot || !anchor) {
+          return;
+        }
+
+        const tocRect = toc.getBoundingClientRect();
+        const anchorRect = anchor.getBoundingClientRect();
+        const x = anchorRect.left - tocRect.left + anchorRect.width / 2 - dot.offsetWidth / 2;
+        const y = anchorRect.top - tocRect.top + anchorRect.height / 2 - dot.offsetHeight / 2 + 6;
+
+        if (Math.abs(x - motion.tx) < 0.1 && Math.abs(y - motion.ty) < 0.1) {
+          return;
+        }
+
+        if (reduceMotion) {
+          if (motion.raf) {
+            cancelAnimationFrame(motion.raf);
+            motion.raf = 0;
+          }
+          motion.x = x;
+          motion.y = y;
+          motion.sx = x;
+          motion.sy = y;
+          motion.tx = x;
+          motion.ty = y;
+          motion.startTime = 0;
+          placeDot(x, y);
+          return;
+        }
+
+        if (motion.raf) {
+          cancelAnimationFrame(motion.raf);
+          motion.raf = 0;
+        }
+
+        motion.sx = motion.x;
+        motion.sy = motion.y;
+        motion.tx = x;
+        motion.ty = y;
+        motion.startTime = 0;
+        motion.duration = Math.min(520, Math.max(280, Math.hypot(motion.tx - motion.sx, motion.ty - motion.sy) * 1.6));
+        motion.raf = requestAnimationFrame(animateDot);
+      };
+
+      const setActiveItem = (targetId) => {
+        tocItems.forEach((item) => {
+          item.classList.toggle("is-active", item.dataset.target === targetId);
+        });
+
+        if (!targetId) {
+          moveDotTo(homeAnchor);
+          return;
+        }
+
+        const item = byTarget.get(targetId);
+        const anchor = item ? item.querySelector(".toc-dot-anchor") : null;
+        moveDotTo(anchor || homeAnchor);
+      };
+
+      let lastActive = null;
+      const updateActiveByScroll = () => {
+        if (!sections.length) {
+          return;
+        }
+
+        const firstStart = sections[0].offsetTop;
+        if (window.scrollY < firstStart - 240) {
+          if (lastActive !== null) {
+            lastActive = null;
+            setActiveItem(null);
+          }
+          return;
+        }
+
+        const probe = window.innerHeight * 0.36;
+        let current = sections[0].id;
+
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= probe) {
+            current = section.id;
+          }
+        }
+
+        if (lastActive !== current) {
+          lastActive = current;
+          setActiveItem(current);
+        } else {
+          const item = byTarget.get(current);
+          const anchor = item ? item.querySelector(".toc-dot-anchor") : null;
+          moveDotTo(anchor || homeAnchor);
+        }
+      };
+
+      setActiveItem(null);
+      updateActiveByScroll();
+      window.addEventListener("scroll", updateActiveByScroll, { passive: true });
+      window.addEventListener("resize", updateActiveByScroll);
+
+      const accordion = document.querySelector("[data-accordion]");
+      if (accordion) {
+        accordion.querySelectorAll(".accordion-item").forEach((item) => {
+          const trigger = item.querySelector(".accordion-trigger");
+          const content = item.querySelector(".accordion-content");
+          if (!trigger || !content) {
+            return;
+          }
+
+          trigger.addEventListener("click", () => {
+            const isOpen = item.getAttribute("aria-expanded") === "true";
+            item.setAttribute("aria-expanded", String(!isOpen));
+            content.hidden = isOpen;
+          });
+        });
+      }
+
+      const closeBtn = document.querySelector("[data-close-page]");
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
