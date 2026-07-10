@@ -40,7 +40,7 @@
 
 ## Основные текстовые стили
 
-- Hero date: `15px / 20px`, color `--text-tertiary`
+- Hero date: `15px / 20px`, `font-weight: 450`, color `--text-tertiary`
 - Hero H1: `56px / 50px`, `YS Compressed`, `font-feature-settings: "ss01" 1`
 - Hero body: `19px / 30px`, color `--text`
 - TOC item: `17px / 22px`, `font-weight: 450`, color by state
