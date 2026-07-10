@@ -1046,6 +1046,8 @@
         ty: 23,
         sx: 296,
         sy: 23,
+        cx: 296,
+        cy: 23,
         startTime: 0,
         duration: 360,
         raf: 0
@@ -1064,9 +1066,10 @@
 
         const progress = Math.min((timestamp - motion.startTime) / motion.duration, 1);
         const eased = easeOutCubic(progress);
+        const inv = 1 - eased;
 
-        motion.x = motion.sx + (motion.tx - motion.sx) * eased;
-        motion.y = motion.sy + (motion.ty - motion.sy) * eased;
+        motion.x = inv * inv * motion.sx + 2 * inv * eased * motion.cx + eased * eased * motion.tx;
+        motion.y = inv * inv * motion.sy + 2 * inv * eased * motion.cy + eased * eased * motion.ty;
         placeDot(motion.x, motion.y);
 
         if (progress < 1) {
@@ -1138,6 +1141,8 @@
           motion.y = y;
           motion.sx = x;
           motion.sy = y;
+          motion.cx = x;
+          motion.cy = y;
           motion.tx = x;
           motion.ty = y;
           motion.startTime = 0;
@@ -1154,8 +1159,12 @@
         motion.sy = motion.y;
         motion.tx = x;
         motion.ty = y;
+        const distance = Math.hypot(motion.tx - motion.sx, motion.ty - motion.sy);
+        const arcLift = distance < 12 ? 0 : Math.min(26, Math.max(8, distance * 0.18));
+        motion.cx = (motion.sx + motion.tx) / 2;
+        motion.cy = Math.min(motion.sy, motion.ty) - arcLift;
         motion.startTime = 0;
-        motion.duration = Math.min(520, Math.max(280, Math.hypot(motion.tx - motion.sx, motion.ty - motion.sy) * 1.6));
+        motion.duration = Math.min(520, Math.max(280, distance * 1.6));
         motion.raf = requestAnimationFrame(animateDot);
       };
 

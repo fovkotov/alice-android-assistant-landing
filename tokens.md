@@ -108,8 +108,9 @@
 
 ## Индикатор оглавления (dot)
 
-- Motion: `requestAnimationFrame` tween, `easeOutCubic`
+- Motion: `requestAnimationFrame`, easing `easeOutCubic`, траектория по квадратичной кривой (не по прямой)
 - Duration: динамическая, `min 280ms`, `max 520ms`, формула: `distance * 1.6`
+- Arc lift (подъем дуги вверх): `0px` при `distance < 12`, иначе `clamp(8px..26px, distance * 0.18)`
 - Reduce motion: мгновенный переход (без анимации)
 - Gap до последнего символа пункта: `4px`
 - Вертикальная коррекция при выравнивании к пункту: `+1px`
