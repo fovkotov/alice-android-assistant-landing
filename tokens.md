@@ -1,11 +1,11 @@
 # Alice Android Landing — Design Tokens
 
-Источник правды для текущей версии лендинга в `index.html`.
-Файл фиксирует цветовые и типографические токены, отступы и анимации.
+Источник правды для текущей вариации (node `1426:83130`) в `index.html`.
+Файл фиксирует цветовые и типографические токены, отступы, сетку и анимации.
 
 ## 1) Цветовые токены
 
-- `--bg`: `#ffffff`
+- `--bg`: `#302b31`
 - `--surface`: `#ffffff`
 - `--text`: `rgba(48, 43, 49, 0.9)`
 - `--text-secondary`: `rgba(48, 43, 49, 0.72)`
@@ -18,10 +18,10 @@
 
 ### Состояния оглавления
 
-- `default`: `rgba(48, 43, 49, 0.9)`
-- `hover`: `rgba(48, 43, 49, 0.48)`
-- `pressed`: `rgba(48, 43, 49, 0.64)`
-- `active (scroll state)`: `rgba(48, 43, 49, 0.9)`
+- `default`: `rgba(255, 255, 255, 0.64)`
+- `hover`: `rgba(255, 255, 255, 0.9)`
+- `pressed`: `rgba(255, 255, 255, 0.74)`
+- `active (scroll state)`: `rgba(255, 255, 255, 0.9)`
 
 ### Индикатор (фиолетовая точка)
 
@@ -64,21 +64,22 @@
 - `--layout-left`: `16px`
 - `--layout-top`: `32px`
 - `--layout-bottom`: `16px`
-- `--sidebar-frame-width`: `241px`
-- `--sidebar-list-width`: `209px`
-- `--layout-content-y`: `24px`
-- `--layout-content-width`: `1053px`
-- `--layout-content-gap`: `120px`
+- `--sidebar-frame-width`: `257px`
+- `--sidebar-list-width`: `225px`
+- `--layout-content-y`: `2px`
+- `--layout-content-width`: `1179px`
+- `--layout-content-gap`: `2px`
 - `--layout-col-left`: `520px`
-- `--layout-col-right`: `461px`
+- `--layout-col-right`: `483px`
 - `--layout-col-gap`: `72px`
-- `--layout-section-top-padding`: `72px`
+- `--layout-section-top-padding`: `80px`
 
 ## Sidebar
 
-- Logo block: `186px x 56px`, `margin-top: 22px`
+- Logo block: `186px x 56px`, `margin-top: 16px`
 - TOC item padding: `8px 12px`
 - CTA height: `52px` (min)
+- Sidebar background frame: `241px` wide (`#302b31`)
 
 ## Hero
 
@@ -86,6 +87,13 @@
 - Vertical gap in section: `64px`
 - Copy width: `697px`
 - Copy internal gap: `32px`
+
+## Card Sections (вариация 1426)
+
+- Base section card: `1179px` width, `624px` min-height, `border-radius: 34px`, `padding: 52px`
+- First section (`assistant`) height: `684px`
+- Columns inside card: `520 / 483`, gap `72`
+- Text column top padding: `80px`
 
 ## Сетка (Layout Grid в Figma)
 
