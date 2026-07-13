@@ -1,4 +1,4 @@
-# Self-check report — alice-android-assistant
+# Self-check report — alice-android-digest
 
 **Status:** passed-with-warnings
 **Date:** 2026-07-02 14:11
