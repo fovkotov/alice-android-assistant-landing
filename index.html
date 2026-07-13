@@ -677,7 +677,7 @@
       }
 
       .page {
-        padding: 16px 16px 56px;
+        padding: 48px 0 56px;
       }
 
       .close-btn {
@@ -688,9 +688,9 @@
         position: relative;
         left: auto;
         top: auto;
-        width: min(760px, 100%);
+        width: 100%;
         height: auto;
-        margin: 0 auto;
+        margin: 0;
       }
 
       .toc-dot,
@@ -698,26 +698,29 @@
         display: none;
       }
 
-      .toc-brand,
+      .toc-brand {
+        width: 114.124px;
+        height: 22px;
+        margin: 0 auto;
+        padding: 0;
+      }
+
+      .toc-brand-logo {
+        width: 114.124px;
+        height: 22px;
+        object-fit: contain;
+      }
+
       .toc-items,
       .toc-footer {
-        width: min(760px, 100%);
-      }
-
-      .toc-footer {
-        position: static;
-        margin: 16px auto 0;
-      }
-
-      .toc-cta {
-        width: 100%;
+        display: none;
       }
 
       .content {
         width: 100%;
-        max-width: 1179px;
+        max-width: 375px;
         margin: 0;
-        gap: 88px;
+        gap: 99px;
       }
 
       .content-shell {
@@ -725,8 +728,8 @@
         margin-left: 0;
         display: flex;
         justify-content: center;
-        padding-top: 24px;
-        padding-inline: 16px;
+        padding-top: 70px;
+        padding-inline: 24px;
       }
 
       .hero h1 {
