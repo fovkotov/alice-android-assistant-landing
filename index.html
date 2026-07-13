@@ -25,7 +25,7 @@
     }
 
     :root {
-      --bg: #ffffff;
+      --bg: #302b31;
       --text: rgba(48, 43, 49, 0.9);
       --text-secondary: rgba(48, 43, 49, 0.72);
       --text-tertiary: rgba(48, 43, 49, 0.48);
@@ -42,15 +42,15 @@
       --layout-left: 16px;
       --layout-top: 32px;
       --layout-bottom: 16px;
-      --sidebar-frame-width: 241px;
-      --sidebar-list-width: 209px;
-      --layout-content-y: 24px;
-      --layout-content-width: 1053px;
-      --layout-content-gap: 120px;
+      --sidebar-frame-width: 257px;
+      --sidebar-list-width: 225px;
+      --layout-content-y: 2px;
+      --layout-content-width: 1179px;
+      --layout-content-gap: 2px;
       --layout-col-left: 520px;
-      --layout-col-right: 461px;
+      --layout-col-right: 483px;
       --layout-col-gap: 72px;
-      --layout-section-top-padding: 72px;
+      --layout-section-top-padding: 80px;
     }
 
     * {
@@ -168,6 +168,17 @@
       position: relative;
     }
 
+    .page::before {
+      content: "";
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 241px;
+      height: 100vh;
+      background: #302b31;
+      z-index: 1;
+    }
+
     .toc {
       position: fixed;
       left: var(--layout-left);
@@ -176,15 +187,15 @@
       flex-direction: column;
       gap: 16px;
       width: var(--sidebar-list-width);
-      height: 382px;
+      height: 376px;
       overflow: visible;
       z-index: 10;
     }
 
     .toc-home-anchor {
       position: absolute;
-      top: 21px;
-      left: 296px;
+      top: 14px;
+      left: 172px;
       width: 8px;
       height: 8px;
       pointer-events: none;
@@ -202,7 +213,9 @@
       border: 0.8px solid var(--stroke-accent);
       pointer-events: none;
       will-change: transform;
-      transform: translate(296px, 23px);
+      transform: translate(172px, 14px);
+      opacity: 0;
+      transition: opacity 220ms var(--ease-strong);
       z-index: 4;
     }
 
@@ -214,7 +227,7 @@
       height: 56px;
       padding: 0;
       width: 186px;
-      margin-top: 22px;
+      margin-top: 16px;
     }
 
     .toc-brand::after {
@@ -240,7 +253,7 @@
       display: block;
       width: 225px;
       text-decoration: none;
-      color: var(--text);
+      color: rgba(255, 255, 255, 0.64);
       font-size: 17px;
       line-height: 22px;
       font-weight: 450;
@@ -252,17 +265,17 @@
     }
 
     .toc-item:hover {
-      color: var(--text-tertiary);
+      color: rgba(255, 255, 255, 0.9);
       background: transparent;
     }
 
     .toc-item.is-active {
-      color: var(--text);
+      color: rgba(255, 255, 255, 0.9);
       background: transparent;
     }
 
     .toc-item:active {
-      color: rgba(48, 43, 49, 0.64);
+      color: rgba(255, 255, 255, 0.74);
       background: transparent;
     }
 
@@ -327,16 +340,16 @@
       gap: var(--layout-content-gap);
       width: var(--layout-content-width);
       max-width: var(--layout-content-width);
-      margin: 0 0 80px;
+      margin: 0;
     }
 
     .content-shell {
       width: calc(100% - var(--sidebar-frame-width));
       margin-left: var(--sidebar-frame-width);
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       padding-top: var(--layout-content-y);
-      padding-inline: 0;
+      padding-inline: 0 2px;
     }
 
     .close-btn {
@@ -416,7 +429,15 @@
       grid-template-columns: var(--layout-col-left) var(--layout-col-right);
       gap: var(--layout-col-gap);
       align-items: start;
-      justify-content: center;
+      justify-content: flex-start;
+      min-height: 624px;
+      background: #fff;
+      border-radius: 34px;
+      padding: 52px;
+    }
+
+    #assistant.split {
+      min-height: 684px;
     }
 
     .shot {
@@ -434,13 +455,13 @@
       display: flex;
       flex-direction: column;
       gap: 40px;
-      width: 461px;
+      width: 483px;
     }
 
     .block-copy > div {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
     }
 
     .block-copy h2 {
@@ -455,8 +476,8 @@
 
     .block-copy p {
       margin: 0;
-      font-size: clamp(17px, 1.9vw, 19px);
-      line-height: 1.58;
+      font-size: 19px;
+      line-height: 30px;
       color: var(--text);
     }
 
@@ -505,11 +526,16 @@
       grid-template-columns: var(--layout-col-right) var(--layout-col-left);
       gap: var(--layout-col-gap);
       align-items: start;
-      justify-content: center;
+      justify-content: flex-start;
+      min-height: 624px;
+      background: #fff;
+      border-radius: 34px;
+      padding: 52px;
     }
 
     .smarter-left {
       padding-top: var(--layout-section-top-padding);
+      width: 483px;
     }
 
     .smarter-title {
@@ -632,7 +658,24 @@
     .bubble--f { width: 96px; left: 469px; bottom: 0; }
     .bubble--g { width: 117px; left: 618px; bottom: 28px; }
 
+    #hero,
+    #personas-legacy {
+      display: none;
+    }
+
+    #assistant { order: 1; }
+    #smarter { order: 2; }
+    #personas { order: 3; }
+    #booking { order: 4; }
+    #salon { order: 5; }
+    #lavka { order: 6; }
+    #taxi { order: 7; }
+
     @media (max-width: 1365px) {
+      .page::before {
+        content: none;
+      }
+
       .page {
         padding: 16px 16px 56px;
       }
@@ -672,7 +715,7 @@
 
       .content {
         width: 100%;
-        max-width: 1053px;
+        max-width: 1179px;
         margin: 0;
         gap: 88px;
       }
@@ -706,8 +749,12 @@
       }
 
       .split {
+        background: #fff;
+        border-radius: 24px;
+        padding: 24px;
         grid-template-columns: 1fr;
         gap: 24px;
+        min-height: 0;
       }
 
       .shot,
@@ -722,7 +769,11 @@
       }
 
       .smarter {
+        background: #fff;
+        border-radius: 24px;
+        padding: 24px;
         grid-template-columns: 1fr;
+        min-height: 0;
       }
 
       .persona {
@@ -763,8 +814,8 @@
       <span class="toc-home-anchor" data-home-anchor></span>
       <span class="toc-dot" aria-hidden="true" data-toc-dot></span>
 
-      <a class="toc-brand" href="#hero" aria-label="Алиса AI">
-        <img class="toc-brand-logo" src="logo-container.svg" alt="алиса ai">
+      <a class="toc-brand" href="#assistant" aria-label="Алиса AI">
+        <img class="toc-brand-logo" src="logo-container-dark.svg" alt="алиса ai">
       </a>
 
       <nav class="toc-items">
@@ -942,7 +993,7 @@
         </figure>
       </section>
 
-      <section class="split talk">
+      <section id="personas" class="split talk">
         <figure class="shot shot--border-bottom">
           <img src="img-2.png" alt="Режим Поговорить в Алисе AI">
         </figure>
@@ -960,7 +1011,7 @@
         </div>
       </section>
 
-      <section id="personas" class="persona">
+      <section id="personas-legacy" class="persona">
         <div class="bubble bubble--a"><img src="CharacterCard.png" alt=""></div>
         <div class="bubble bubble--b"><img src="Frame 2147228167.png" alt=""></div>
         <div class="bubble bubble--c"><img src="Frame 2147228166.png" alt=""></div>
@@ -1034,27 +1085,84 @@
       const toc = document.querySelector(".toc");
       const dot = document.querySelector("[data-toc-dot]");
       const homeAnchor = document.querySelector("[data-home-anchor]");
+      const logo = document.querySelector(".toc-brand-logo");
       const tocItems = Array.from(document.querySelectorAll(".toc-item"));
-      const sectionOrder = ["assistant", "booking", "salon", "lavka", "taxi", "smarter", "personas"];
+      const sectionOrder = ["assistant", "smarter", "personas", "booking", "salon", "lavka", "taxi"];
       const sections = sectionOrder.map((id) => document.getElementById(id)).filter(Boolean);
       const byTarget = new Map(tocItems.map((item) => [item.dataset.target, item]));
+      const LOGO_DOT_X_RATIO = 175.758 / 186;
+      const LOGO_DOT_Y_RATIO = 2.243 / 56;
 
       const motion = {
-        x: 296,
-        y: 23,
-        tx: 296,
-        ty: 23,
-        sx: 296,
-        sy: 23,
-        cx: 296,
-        cy: 23,
+        x: 172,
+        y: 14,
+        tx: 172,
+        ty: 14,
+        sx: 172,
+        sy: 14,
+        cx: 172,
+        cy: 14,
         startTime: 0,
         duration: 360,
-        raf: 0
+        raf: 0,
+        visible: false,
+        revealTimer: 0
       };
 
       const placeDot = (x, y) => {
         dot.style.transform = `translate(${x}px, ${y}px)`;
+      };
+
+      const clearRevealTimer = () => {
+        if (motion.revealTimer) {
+          window.clearTimeout(motion.revealTimer);
+          motion.revealTimer = 0;
+        }
+      };
+
+      const syncHomeAnchorToLogo = () => {
+        if (!toc || !dot || !homeAnchor || !logo) {
+          return;
+        }
+
+        const tocRect = toc.getBoundingClientRect();
+        const logoRect = logo.getBoundingClientRect();
+        const x = logoRect.left - tocRect.left + logoRect.width * LOGO_DOT_X_RATIO - dot.offsetWidth / 2;
+        const y = logoRect.top - tocRect.top + logoRect.height * LOGO_DOT_Y_RATIO - dot.offsetHeight / 2;
+
+        homeAnchor.style.left = `${x}px`;
+        homeAnchor.style.top = `${y}px`;
+      };
+
+      const snapDotToHomeAnchor = () => {
+        if (!toc || !dot || !homeAnchor) {
+          return;
+        }
+
+        const tocRect = toc.getBoundingClientRect();
+        const anchorRect = homeAnchor.getBoundingClientRect();
+        const x = anchorRect.left - tocRect.left + anchorRect.width / 2 - dot.offsetWidth / 2;
+        const y = anchorRect.top - tocRect.top + anchorRect.height / 2 - dot.offsetHeight / 2;
+
+        motion.x = x;
+        motion.y = y;
+        motion.sx = x;
+        motion.sy = y;
+        motion.cx = x;
+        motion.cy = y;
+        motion.tx = x;
+        motion.ty = y;
+        motion.startTime = 0;
+        placeDot(x, y);
+      };
+
+      const revealDot = () => {
+        if (!dot || motion.visible) {
+          return;
+        }
+
+        motion.visible = true;
+        dot.style.opacity = "1";
       };
 
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
@@ -1125,7 +1233,7 @@
         const x = alignToLabel
           ? targetRect.right - tocRect.left + 4
           : targetRect.left - tocRect.left + targetRect.width / 2 - dot.offsetWidth / 2;
-        const yOffset = alignToLabel ? 1 : 6;
+        const yOffset = alignToLabel ? 1 : target === homeAnchor ? 0 : 6;
         const y = targetRect.top - tocRect.top + targetRect.height / 2 - dot.offsetHeight / 2 + yOffset;
 
         if (Math.abs(x - motion.tx) < 0.1 && Math.abs(y - motion.ty) < 0.1) {
@@ -1174,13 +1282,34 @@
         });
 
         if (!targetId) {
+          clearRevealTimer();
+          motion.visible = false;
+          if (dot) {
+            dot.style.opacity = "0";
+          }
           moveDotTo(homeAnchor, false);
           return;
         }
 
-        const item = byTarget.get(targetId);
-        const label = item ? item.querySelector(".toc-label") : null;
-        moveDotTo(label || homeAnchor, Boolean(label));
+        const moveToActiveLabel = () => {
+          const item = byTarget.get(targetId);
+          const label = item ? item.querySelector(".toc-label") : null;
+          moveDotTo(label || homeAnchor, Boolean(label));
+        };
+
+        if (!motion.visible) {
+          revealDot();
+          if (!reduceMotion) {
+            clearRevealTimer();
+            motion.revealTimer = window.setTimeout(() => {
+              motion.revealTimer = 0;
+              moveToActiveLabel();
+            }, 220);
+            return;
+          }
+        }
+
+        moveToActiveLabel();
       };
 
       let lastActive = null;
@@ -1211,16 +1340,27 @@
           lastActive = current;
           setActiveItem(current);
         } else {
+          if (motion.revealTimer) {
+            return;
+          }
           const item = byTarget.get(current);
           const label = item ? item.querySelector(".toc-label") : null;
           moveDotTo(label || homeAnchor, Boolean(label));
         }
       };
 
+      syncHomeAnchorToLogo();
+      snapDotToHomeAnchor();
       setActiveItem(null);
       updateActiveByScroll();
       window.addEventListener("scroll", updateActiveByScroll, { passive: true });
-      window.addEventListener("resize", updateActiveByScroll);
+      window.addEventListener("resize", () => {
+        syncHomeAnchorToLogo();
+        if (lastActive === null) {
+          snapDotToHomeAnchor();
+        }
+        updateActiveByScroll();
+      });
 
       const accordion = document.querySelector("[data-accordion]");
       if (accordion) {
