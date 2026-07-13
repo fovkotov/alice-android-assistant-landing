@@ -4,7 +4,7 @@ seo_title: "Алиса — ассистент в вашем Android"
 seo_description: "Сделайте Алису ассистентом телефона. Нажмите кнопку или сделайте жест — и она появится поверх любого экрана. Пара тапов в настройках."
 archetype: agent-launch
 theme: alice-expressive
-slug: alice-android-assistant
+slug: alice-android-digest
 lang: ru
 primary_surface: web
 primary_cta: сделать ассистентом
@@ -21,7 +21,7 @@ density: normal
 - **Название проекта / продукта:** [[Дефолтный ассистент Android]]
 - **Архетип:** agent-launch
 - **Тема:** alice-expressive
-- **Slug:** alice-android-assistant
+- **Slug:** alice-android-digest
 
 ## 2. Промис и действие
 
